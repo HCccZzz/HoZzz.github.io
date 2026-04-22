@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>江苏省2026年普通高校招生统一考试成绩查询</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(255, 255, 255);
+            color: rgb(0, 0, 0);
+            margin: 0;
+            padding: 0;
+        }
+
+        header {
+            background-color: #007bff;
+            color: #fff;
+            text-align: center;
+            padding: 10px;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 20px;
+        }
+
+        table {
+            width: 40%; /* 缩小表格宽度 */
+            border-collapse: collapse;
+            margin: 0 auto;
+        }
+
+        table,
+        th,
+        td {
+            border: 1px solid #ccc;
+        }
+
+        th,
+        td {
+            padding: 8px;
+            text-align: left;
+        }
+
+        td:nth-child(even) {
+            text-align: center;
+            color: orange;
+        }
+
+        /* 新增：总分单元格设置为蓝色 */
+        #totalScore {
+            color: blue;
+            font-weight: bold; /* 可选：加粗显示使其更突出 */
+        }
+
+        .table-bottom {
+            display: flex;
+            justify-content: flex-start;
+            width: 60%;
+            margin: 0 auto;
+        }
+
+        tfoot {
+            text-align: center;
+            padding: 10px;
+        }
+
+        /* 新增样式，去掉输入框边框 */
+        input[type="number"],
+        input[type="text"] {
+            border: none;
+            outline: none;
+            text-align: center;
+        }
+    </style>
+</head>
+
+<body>
+    <header>
+        <h1>江苏省2026年普通高校招生全国统一考试成绩查询</h1>
+    </header>
+    <div class="info-row">
+        <p>姓名：<input type="text" id="name" placeholder="请输入姓名"></p>
+        <p>考籍号：<input type="text" id="examRegistrationNumber" placeholder="请输入考籍号"></p>
+        <p>准考证号：<input type="text" id="admissionTicketNumber" placeholder="请输入准考证号"></p>
+    </div>
+    <table>
+        <tr>
+            <th>科目</th>
+            <th>成绩</th>
+            <th>科目</th>
+            <th>成绩</th>
+        </tr>
+        <tr>
+            <td>语文</td>
+            <td><input type="number" id="chinese" value="100" oninput="calculateTotal()"></td>
+            <td>数学</td>
+            <td><input type="number" id="math" value="100" oninput="calculateTotal()"></td>
+        </tr>
+        <tr>
+            <td>外语</td>
+            <td><input type="number" id="foreignLanguage" value="100" oninput="calculateTotal()"></td>
+            <td>物理</td>
+            <td><input type="number" id="physics" value="100" oninput="calculateTotal()"></td>
+        </tr>
+        <tr>
+            <td>生物</td>
+            <td><input type="number" id="biology" value="100" oninput="calculateTotal()"></td>
+            <td>地理</td>
+            <td><input type="number" id="geography" value="100" oninput="calculateTotal()"></td>
+        </tr>
+        <tr>
+            <td>政策性照顾分</td>
+            <td><input type="number" id="policyScore" value="0" oninput="calculateTotal()"></td>
+            <td>文化总分</td>
+            <td id="totalScore">600</td>
+        </tr>
+    </table>
+    <div class="table-bottom">
+        <p>总分位次：<input type="number" id="totalRank" placeholder="请输入位次"></p>
+        <p>同分人数：<input type="number" id="sameScoreCount" placeholder="请输入同分人数"></p>
+    </div>
+    <p style="text-align: center;">以上为考生在物理等科目类的位次及同分人数</p>
+    <tfoot>
+        <p>江苏省教育考试院</p>
+        <p>主办单位：江苏省教育考试院 版权所有：江苏省教育考试院 地址：江苏省南京市北京西路15 - 2号 苏ICP备16006524号 - 1</p>
+    </tfoot>
+    <script>
+        function calculateTotal() {
+            const chinese = parseInt(document.getElementById('chinese').value) || 0;
+            const math = parseInt(document.getElementById('math').value) || 0;
+            const foreignLanguage = parseInt(document.getElementById('foreignLanguage').value) || 0;
+            const physics = parseInt(document.getElementById('physics').value) || 0;
+            const biology = parseInt(document.getElementById('biology').value) || 0;
+            const geography = parseInt(document.getElementById('geography').value) || 0;
+            const policyScore = parseInt(document.getElementById('policyScore').value) || 0;
+
+            const total = chinese + math + foreignLanguage + physics + biology + geography + policyScore;
+            document.getElementById('totalScore').textContent = total;
+        }
+    </script>
+</body>
+
+</html>
